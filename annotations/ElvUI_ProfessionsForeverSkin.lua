@@ -129,6 +129,8 @@ ElvUI = nil
 ---@field page? string the page shown: "overview", "recipes", ...
 ---@field rows? table[] the recipe list's rows
 ---@field UpdateList? fun(self: ProfessionsForeverUI)
+---@field RefreshOverview? fun(self: ProfessionsForeverUI) fills the Overview, making its cards the first time
+---@field RefreshProfessions? fun(self: ProfessionsForeverUI) fills the profession tabs, making new ones
 ---@field RefreshHeader? fun(self: ProfessionsForeverUI)
 ---@field RefreshSkillBars? fun(self: ProfessionsForeverUI) draws every skill bar again
 ---@field SetArtBar? fun(art: table, key: any, level: number, max: number) the game's animated art on a skill bar, or none for a nil key

@@ -131,10 +131,22 @@ local function searchRows()
     end
 end
 
----Takes over ProfessionsForever's TrimIcon and watches its recipe list.
+---The main window, searched again after ProfessionsForever made what it makes once the window
+---shows: the Overview's cards, the profession tabs.
+local function searchMain()
+    if UI.frame then Icons.Search(UI.frame) end
+end
+
+-- What of ProfessionsForever's UI makes icons after its window shows.
+local REFRESHERS = { "RefreshOverview", "RefreshProfessions" }
+
+---Takes over ProfessionsForever's TrimIcon and watches its recipe list, tabs and Overview.
 ---@param pfUI ProfessionsForeverUI
 function Icons.Hook(pfUI)
     UI = pfUI
     ownTrim, UI.TrimIcon = UI.TrimIcon, trimIcon
     if UI.UpdateList and UI.rows then hooksecurefunc(UI, "UpdateList", searchRows) end
+    for _, name in ipairs(REFRESHERS) do
+        if UI[name] then hooksecurefunc(UI, name, searchMain) end
+    end
 end

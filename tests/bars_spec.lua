@@ -149,6 +149,15 @@ describe("all icons", function()
         assert.are.same(crop, c.pfUI.rows[3].icon.coords)
     end)
 
+    it("are found on the cards and tabs ProfessionsForever makes after the window shows", function()
+        local c = skinned()
+        c.pfUI:RefreshOverview()
+        c.pfUI:RefreshProfessions()
+        local f = c.pfUI.frame
+        assert.are.same(c.E.TexCoords, f.lateCard.icon.coords)
+        assert.are.same(c.E.TexCoords, f.lateTab.icon.coords)
+    end)
+
     it("are put back as they were with the setting off or another skin", function()
         local c = NewClient({ pfSkin = SKIN })
         local f = c.pfUI:BuildWindow()

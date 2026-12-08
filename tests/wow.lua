@@ -592,6 +592,14 @@ function NewClient(opts)
             holder.icon:SetSize(w, h)
             return holder
         end
+        -- The Overview's cards and the profession tabs, made after the window shows, when
+        -- ProfessionsForever refreshes them (UI/Overview.lua, UI/ProfessionBar.lua).
+        function UI:RefreshOverview()
+            self.frame.lateCard = IconOn(self.frame, 44, 44)
+        end
+        function UI:RefreshProfessions()
+            self.frame.lateTab = IconOn(self.frame, 18, 18)
+        end
         -- The recipe list's rows, made as the list grows (UI/RecipeList.lua).
         UI.rows = {}
         function UI:UpdateList(n)

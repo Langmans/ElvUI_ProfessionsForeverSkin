@@ -88,8 +88,16 @@ function Tests:ProfessionsForeverHasTheSkillBarAndListPartsUsed()
     local pf = _G.ProfessionsForever
     if not pf then return end
     local UI = pf.UI --[[@as ProfessionsForeverUI]]
-    for _, fn in ipairs({ UI.SetArtBar, UI.SetSkillStrip, UI.RefreshHeader, UI.RefreshSkillBars, UI.UpdateList }) do
-        IsTrue(isFunction(fn))
+    for _, key in ipairs({
+        "SetArtBar",
+        "SetSkillStrip",
+        "RefreshHeader",
+        "RefreshSkillBars",
+        "UpdateList",
+        "RefreshOverview",
+        "RefreshProfessions",
+    }) do
+        IsTrue(isFunction(UI[key]))
     end
     AreEqual("table", type(UI.rows))
 end
