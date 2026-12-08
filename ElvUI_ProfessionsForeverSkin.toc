@@ -1,0 +1,19 @@
+## Interface: 16001
+## Title: |cff1784d1ElvUI|r ProfessionsForever Skin
+## Notes: An ElvUI skin for ProfessionsForever: ElvUI's colours, font, borders and backdrops on its windows, picked in its own Theme list. Eltruism's or WindTools' shadows round its windows.
+## Author: Langmans
+## Version: @project-version@
+## RequiredDeps: ElvUI
+## OptionalDeps: ProfessionsForever, ElvUI_EltreumUI, ElvUI_WindTools, WoWUnit
+## X-License: MIT
+## IconTexture: Interface\Icons\Trade_BlackSmithing
+
+Locales\enUS.lua
+Core.lua
+Shadow.lua
+Skin.lua
+Options.lua
+
+#@debug@
+InGame\Tests.lua
+#@end-debug@

@@ -1,0 +1,8 @@
+package-as: ElvUI_ProfessionsForeverSkin
+
+ignore:
+  - annotations
+  - coverage
+  - tests
+  - elvui_professionsforeverskin-dev-1.rockspec
+  - stylua.toml
