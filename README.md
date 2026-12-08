@@ -18,6 +18,10 @@ An ElvUI plugin that adds an **ElvUI** skin to **ProfessionsForever**, for WoW: 
 - **ElvUI's colours, font, bars and icons**: the value colour is the accent, ElvUI's general font
   and outline the text, its status bar texture the bars, and icons are cropped as ElvUI's *Crop
   Icons* setting says. They follow ElvUI when you change them.
+- **Skill bars and icons**: the skill bars flat like ElvUI's data bars, in its experience or value
+  colour (or ProfessionsForever's animated art), with the selected recipe's expected skill-ups as
+  a second segment in the rested colour; ElvUI's border round the icons, and the icons
+  ProfessionsForever leaves uncropped cropped too. Each is a setting.
 - **Eltruism**: its background pattern (Skins > ElvUI > SetTemplate) lands on the skin's
   backdrops by itself, as on every frame ElvUI templates.
 - **Shadows**: with Eltruism or WindTools loaded and that addon's own shadow option on,

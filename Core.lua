@@ -10,6 +10,10 @@ ns.NAME = NAME
 P[NAME] = {
     shadow = true,
     font = true,
+    bars = "xp", -- Bars.styles
+    gain = true,
+    iconBorders = true,
+    allIcons = true,
 }
 
 local M = E:NewModule(NAME, "AceHook-3.0")

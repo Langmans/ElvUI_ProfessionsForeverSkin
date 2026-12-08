@@ -271,23 +271,19 @@ end)
 describe("icons", function()
     local TRIM = { 0.08, 0.92, 0.08, 0.92 }
 
-    local function icon()
-        local t = { coords = nil }
-        function t:SetTexCoord(...)
-            self.coords = { ... }
-        end
-        return t
+    local function icon(c)
+        return c.Texture(UIParent)
     end
 
     it("are cut as ElvUI's Crop Icons setting says while it is the skin, else as before", function()
         local c = NewClient()
         c.E.TexCoords = { 0.04, 0.96, 0.04, 0.96 }
-        local a = icon()
+        local a = icon(c)
         c.pfUI.TrimIcon(a)
         assert.are.same(TRIM, a.coords)
         c:PickSkin(c.NAME)
         assert.are.same(c.E.TexCoords, a.coords)
-        local b = icon()
+        local b = icon(c)
         c.pfUI.TrimIcon(b)
         assert.are.same(c.E.TexCoords, b.coords)
         c:PickSkin("dark")
@@ -297,7 +293,7 @@ describe("icons", function()
 
     it("are cut again when ElvUI's media change", function()
         local c = NewClient({ pfSkin = "ElvUI_ProfessionsForeverSkin" })
-        local a = icon()
+        local a = icon(c)
         c.pfUI.TrimIcon(a)
         c.E.TexCoords = { 0, 1, 0, 1 }
         c.E:UpdateMedia()

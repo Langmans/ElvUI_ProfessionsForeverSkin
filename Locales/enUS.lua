@@ -15,5 +15,17 @@ L.shadow_DESC = "Eltruism's or WindTools' shadow round ProfessionsForever's wind
 L.font_TITLE = "ElvUI's font"
 L.font_DESC = "ProfessionsForever's text in ElvUI's general font and font outline. Off: the font picked in ProfessionsForever's own settings."
 
+L.bars_TITLE = "Skill bars"
+L.bars_DESC = "How ProfessionsForever's skill bars look in the skin: flat like ElvUI's data bars, in the experience colour (General > DataBars > Colors) or the value colour, or with ProfessionsForever's animated art."
+L.bars_XP = "ElvUI experience colour"
+L.bars_VALUE = "ElvUI value colour"
+L.bars_ART = "ProfessionsForever's art"
+L.gain_TITLE = "Expected skill-ups on the skill bar"
+L.gain_DESC = "Past the skill on the bar above the recipes, in ElvUI's rested colour: where the selected recipe's crafts are expected to take it, as ProfessionsForever counts them."
+L.iconBorders_TITLE = "Icon borders"
+L.iconBorders_DESC = "ElvUI's thin border round ProfessionsForever's icons."
+L.allIcons_TITLE = "All icons"
+L.allIcons_DESC = "Also the icons ProfessionsForever leaves uncropped (tabs, Overview, the recipe list): cropped as ElvUI's Crop Icons says, and bordered with Icon borders on."
+
 L.REFUSED = "ProfessionsForever's skin system is not what this skin expects (missing: %s); the skin is not added."
 -- stylua: ignore end

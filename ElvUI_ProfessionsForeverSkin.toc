@@ -11,6 +11,8 @@
 Locales\enUS.lua
 Core.lua
 Shadow.lua
+Icons.lua
+Bars.lua
 Skin.lua
 Options.lua
 

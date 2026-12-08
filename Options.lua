@@ -6,13 +6,13 @@ local E = ElvUI[1]
 local L = LibStub("AceLocale-3.0"):GetLocale(NAME)
 
 ---@param info string[]
----@return boolean
+---@return boolean|string
 local function get(info)
-    return ns.db()[info[#info]] --[[@as boolean]]
+    return ns.db()[info[#info]] --[[@as boolean|string]]
 end
 
 ---@param info string[]
----@param value boolean
+---@param value boolean|string
 local function set(info, value)
     ns.db()[info[#info]] = value
     ns.Update()
@@ -38,5 +38,11 @@ function ns.InsertOptions()
     page.args.use = ACH:Execute(L.USE, L.USE_DESC, 2, ns.Skin.Use, nil, nil, nil, nil, nil, inUse)
     page.args.font = ACH:Toggle(L.font_TITLE, L.font_DESC, 3, nil, nil, "full")
     page.args.shadow = ACH:Toggle(L.shadow_TITLE, L.shadow_DESC, 4, nil, nil, "full", nil, nil, noShadow)
+    local styles = ns.Bars.styles
+    local barStyles = { [styles.xp] = L.bars_XP, [styles.value] = L.bars_VALUE, [styles.art] = L.bars_ART }
+    page.args.bars = ACH:Select(L.bars_TITLE, L.bars_DESC, 5, barStyles)
+    page.args.gain = ACH:Toggle(L.gain_TITLE, L.gain_DESC, 6, nil, nil, "full")
+    page.args.iconBorders = ACH:Toggle(L.iconBorders_TITLE, L.iconBorders_DESC, 7, nil, nil, "full")
+    page.args.allIcons = ACH:Toggle(L.allIcons_TITLE, L.allIcons_DESC, 8, nil, nil, "full")
     E.Options.args[NAME] = page
 end

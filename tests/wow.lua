@@ -54,10 +54,14 @@ function NewClient(opts)
 
     STANDARD_TEXT_FONT = "Fonts\\FRIZQT__.TTF"
 
-    ---A texture: a file or a colour, shown or hidden.
+    local Frame
+
+    ---A texture: a file or a colour, shown or hidden, its crop and size; ElvUI's CreateBackdrop
+    ---(Toolkit.lua) puts a templated frame round it on its parent.
+    ---@param parent table?
     ---@return table
-    local function Texture()
-        local t = { shown = true }
+    local function Texture(parent)
+        local t = { shown = true, parent = parent, coords = { 0, 1, 0, 1 }, width = 0, height = 0 }
         function t:SetColorTexture(r, g, b, a)
             self.color = { r, g, b, a }
         end
@@ -67,16 +71,58 @@ function NewClient(opts)
         function t:Hide()
             self.shown = false
         end
+        function t:IsObjectType(objectType)
+            return objectType == "Texture"
+        end
+        function t:GetParent()
+            return self.parent
+        end
+        function t:SetTexCoord(...)
+            self.coords = { ... }
+        end
+        function t:GetTexCoord()
+            return unpack(self.coords)
+        end
+        function t:SetSize(w, h)
+            self.width, self.height = w, h
+        end
+        function t:GetSize()
+            return self.width, self.height
+        end
+        function t:SetWidth(w)
+            self.width = w
+        end
+        function t:SetHeight(h)
+            self.height = h
+        end
+        function t:SetVertexColor(r, g, b, a)
+            self.color = { r, g, b, a }
+        end
+        function t:SetPoint(...)
+            self.point = { ... }
+        end
+        function t:ClearAllPoints()
+            self.point = nil
+        end
+        function t:SetTexture(texture)
+            self.texture = texture
+        end
+        function t:CreateBackdrop()
+            self.backdrop = self.backdrop or Frame("Frame", self.parent)
+            self.backdrop:SetTemplate()
+            self.backdrop.outside = self
+        end
         return t
     end
+    client.Texture = Texture
 
     ---A frame as the client makes one, with the backdrop API on every frame (ElvUI's SetTemplate
     ---adds BackdropTemplate where it is missing) and the scripts a test can fire.
     ---@param kind string? the object type, default "Frame"
     ---@param parent table?
     ---@return table
-    local function Frame(kind, parent)
-        local f = { kind = kind or "Frame", children = {}, scripts = {}, shown = true, parent = parent }
+    function Frame(kind, parent)
+        local f = { kind = kind or "Frame", children = {}, scripts = {}, shown = true, parent = parent, width = 300 }
         -- A child sits one level above its parent, as the client stacks them.
         f.level = parent and parent.level + 1 or 1
         if parent then parent.children[#parent.children + 1] = f end
@@ -90,7 +136,22 @@ function NewClient(opts)
             return self.parent
         end
         function f:CreateTexture()
-            return Texture()
+            return Texture(self)
+        end
+        function f:GetChildren()
+            return unpack(self.children)
+        end
+        function f:GetWidth()
+            return self.width
+        end
+        function f:GetHeight()
+            return 20
+        end
+        function f:SetShown(shown)
+            self.shown = shown == true
+        end
+        function f:SetOutside(target)
+            self.outside = target
         end
         function f:SetAllPoints(target)
             self.allPoints = target
@@ -146,6 +207,21 @@ function NewClient(opts)
         -- What a status bar and a font string are asked here.
         function f:SetStatusBarTexture(texture)
             self.barTexture = texture
+        end
+        function f:SetStatusBarColor(r, g, b, a)
+            self.barColor = { r, g, b, a }
+        end
+        function f:SetMinMaxValues(lo, hi)
+            self.min, self.max = lo, hi
+        end
+        function f:GetMinMaxValues()
+            return self.min or 0, self.max or 1
+        end
+        function f:SetValue(value)
+            self.value = value
+        end
+        function f:GetValue()
+            return self.value or 0
         end
         function f:SetFont(path, size, flags)
             self.font = { path, size, flags }
@@ -205,6 +281,19 @@ function NewClient(opts)
             disabled = disabled,
         }
     end
+    function ACH:Select(selectName, desc, order, values, _, width, get, set, disabled)
+        return {
+            type = "select",
+            name = selectName,
+            desc = desc,
+            order = order,
+            values = values,
+            width = width,
+            get = get,
+            set = set,
+            disabled = disabled,
+        }
+    end
     function ACH:Description(descName, order)
         return { type = "description", name = descName, order = order }
     end
@@ -243,6 +332,10 @@ function NewClient(opts)
     -- ElvUI: the engine, its profile defaults (P), private defaults (V) and media.
     local E = { frames = {}, Libs = { ACH = ACH, LSM = LSM } }
     local P, V = { general = { font = "PT Sans Narrow", fontStyle = "OUTLINE" } }, { general = {} }
+    -- General > DataBars > Colors, ElvUI's defaults.
+    P.databars = {
+        colors = { experience = { r = 0, g = 0.4, b = 1, a = 0.8 }, rested = { r = 1, g = 0, b = 1, a = 0.4 } },
+    }
     E.media = {
         backdropcolor = { r = 0.1, g = 0.1, b = 0.1 },
         backdropfadecolor = { r = 0.06, g = 0.06, b = 0.06, a = 0.8 },
@@ -458,6 +551,77 @@ function NewClient(opts)
             for _, fs in ipairs(texts) do
                 SetFont(fs)
             end
+        end
+        -- Skill bars (UI/ProfessionBar.lua, UI/Overview.lua, UI/SkillBarArt.lua): flat status bars
+        -- coloured by ProfessionsForever under the game's animated art (Animated Skill Bars), and the
+        -- selected recipe's skill-up strip (UI/SkillStrip.lua).
+        function UI.BuildArtBar(bar)
+            return { bar = bar }
+        end
+        function UI.SetArtBar(art, key)
+            art.key = key
+        end
+        ---Shows the strip when there are crafts to count: they take the skill to skill + crafts.
+        function UI.SetSkillStrip(f, _, skill, crafts)
+            f.data = crafts and { skill = skill, to = skill + crafts } or nil
+            return crafts ~= nil
+        end
+        -- What the header shows: the open profession (Cooking 130/150) or the Overview.
+        client.header = { page = "recipes", level = 130, max = 150, colour = { 0.95, 0.55, 0.2 } }
+        function UI:RefreshHeader()
+            local h, rank = client.header, self.frame.rank
+            self.page = h.page
+            rank.flat.bar:SetStatusBarColor(unpack(h.colour))
+            rank.flat.bar:SetMinMaxValues(0, h.max)
+            rank.flat.bar:SetValue(h.level)
+            UI.SetArtBar(rank.art, 185)
+        end
+        function UI:RefreshSkillBars()
+            if not self.frame then return end
+            self:RefreshHeader()
+            local card = self.frame.card
+            card.bar:SetStatusBarColor(0.8, 0.45, 0.2)
+            card.bar:SetMinMaxValues(0, 150)
+            card.bar:SetValue(50)
+            UI.SetArtBar(card.art, 164)
+        end
+        ---An icon texture of its size on a new frame of the window.
+        local function IconOn(parent, w, h)
+            local holder = Frame("Button", parent)
+            holder.icon = holder:CreateTexture()
+            holder.icon:SetSize(w, h)
+            return holder
+        end
+        -- The recipe list's rows, made as the list grows (UI/RecipeList.lua).
+        UI.rows = {}
+        function UI:UpdateList(n)
+            for i = #self.rows + 1, n or #self.rows do
+                self.rows[i] = IconOn(self.frame.list, 18, 18)
+            end
+        end
+        ---The main window as far as the skin reaches into it: a tab with its icon, the header's skill
+        ---bar in its box, an Overview card with icon and bar, the recipe list, the skill-up strip,
+        ---and a wide texture called icon (not an icon).
+        ---@return table
+        function UI:BuildWindow()
+            local f = Frame("Frame", UIParent)
+            self.frame = f
+            self:Skin(f, "window")
+            f.tab = IconOn(f, 18, 18)
+            f.rank = Frame("Frame", f)
+            f.rank.flat = Frame("Button", f.rank)
+            f.rank.flat.bar = self:SkinBar(Frame("StatusBar", f.rank.flat))
+            f.rank.art = UI.BuildArtBar(f.rank.flat.bar)
+            f.card = IconOn(f, 40, 40)
+            f.card.bar = self:SkinBar(Frame("StatusBar", f.card))
+            f.card.art = UI.BuildArtBar(f.card.bar)
+            f.wide = IconOn(f, 60, 10)
+            f.list = Frame("Frame", f)
+            f.strip = Frame("Frame", f)
+            self:UpdateList(2)
+            self:RefreshSkillBars()
+            if f.scripts.OnShow then f.scripts.OnShow(f) end
+            return f
         end
         if opts.pfMissing then UI[opts.pfMissing] = nil end
         _G.ProfessionsForever = { UI = UI }

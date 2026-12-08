@@ -29,14 +29,11 @@ local backdrops = setmetatable({}, { __mode = "k" })
 local hovered = setmetatable({}, { __mode = "k" })
 ---@type table<table, boolean>
 local handled = setmetatable({}, { __mode = "k" })
----@type table<Texture, boolean>
-local icons = setmetatable({}, { __mode = "k" })
 -- The texts made through UI:Text, for their shadow. Weak keys.
 ---@type table<FontString, boolean>
 local texts = setmetatable({}, { __mode = "k" })
 
 local UI ---@type ProfessionsForeverUI ProfessionsForever's UI, once the skin is in it
-local ownTrim ---@type fun(texture: Texture) ProfessionsForever's own icon cropping
 -- ProfessionsForever's own UI:Text.
 local ownText ---@type fun(self: ProfessionsForeverUI, parent: Frame, size: (string|number)?, justify: string?): FontString
 
@@ -148,7 +145,10 @@ local painter = {
         backdrop:SetTemplate(templates[f.libKind] or templates.panel)
         colour(f)
         backdrop:Show()
-        if window then ns.Shadow.Update(backdrop) end
+        if window then
+            ns.Shadow.Update(backdrop)
+            ns.Icons.Watch(f)
+        end
         return true
     end,
     clear = function(f)
@@ -175,28 +175,11 @@ local painter = {
         skin.needsReload = true
         return true
     end,
-    bar = function(_, on)
+    bar = function(bar, on)
+        ns.Bars.Paint(bar, on)
         return on and E.media.normTex or nil
     end,
 }
-
----Crops an icon as ElvUI's Crop Icons setting says while the skin is in use, else as
----ProfessionsForever does.
----@param texture Texture
-local function crop(texture)
-    if Skin.InUse() then
-        texture:SetTexCoord(unpack(E.TexCoords))
-    else
-        ownTrim(texture)
-    end
-end
-
----ProfessionsForever's TrimIcon, now: the icon kept to crop again on a skin change.
----@param texture Texture
-local function trimIcon(texture)
-    icons[texture] = true
-    crop(texture)
-end
 
 ---A text's shadow: ElvUI's (none with an outline) while the skin gives the font, else the drop
 ---shadow ProfessionsForever's UI:Text gives every text.
@@ -224,14 +207,13 @@ local function text(self, parent, size, justify)
     return fs
 end
 
----After every ApplySkin: icons cropped and texts shaded for the skin now in use.
+---After every ApplySkin: texts shaded, icons and skill bars dressed for the skin now in use.
 local function restyle()
-    for texture in pairs(icons) do
-        crop(texture)
-    end
     for fs in pairs(texts) do
         shade(fs)
     end
+    ns.Icons.Restyle()
+    ns.Bars.Restyle()
 end
 
 ---Adds the skin to ProfessionsForever, when its skin system has all the skin uses; else reports
@@ -252,7 +234,8 @@ function Skin.Register()
     UI.skins[NAME] = skin
     UI.skinOrder[#UI.skinOrder + 1] = NAME
     UI.AddPainter(NAME, painter)
-    ownTrim, UI.TrimIcon = UI.TrimIcon, trimIcon
+    ns.Icons.Hook(UI)
+    ns.Bars.Hook(UI)
     ownText, UI.Text = UI.Text, text
     hooksecurefunc(UI, "ApplySkin", restyle)
     Skin.registered = true
