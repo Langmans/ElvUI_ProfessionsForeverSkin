@@ -17,6 +17,8 @@
 ---@field eltruism boolean? Eltruism (ElvUI_EltreumUI) is loaded, with its shadows on (true) or off
 ---@field windtools boolean? ElvUI_WindTools is loaded, with its skins on (true) or off
 ---@field windtoolsShadow boolean? WindTools' own shadow option, default on
+---@field fontStyle string? ElvUI's General > Font Outline, default OUTLINE
+---@field fontSlug boolean? ElvUI's General > Font Slug, default on
 
 ---@param t table
 ---@return table
@@ -149,6 +151,14 @@ function NewClient(opts)
             self.font = { path, size, flags }
             return true
         end
+        function f:SetShadowColor(r, g, b, a)
+            self.textShadow = self.textShadow or {}
+            self.textShadow.color = { r, g, b, a }
+        end
+        function f:SetShadowOffset(x, y)
+            self.textShadow = self.textShadow or {}
+            self.textShadow.offset = { x, y }
+        end
         return f
     end
     client.Frame = Frame
@@ -260,6 +270,17 @@ function NewClient(opts)
     end
     ---Where ElvUI reads its media again (after a colour or font option, a new profile).
     function E:UpdateMedia(_) end
+    ---Initialize.lua's: whether a font style may take the SLUG flag (General > Font Slug).
+    function E:CanFlagSlug(outline)
+        if not self.global.general.fontSlug then return end
+        return not outline
+            or (not outline:find("SHADOW") and not outline:find("MONOCHROME") and not outline:find("THICKOUTLINE"))
+    end
+    ---Initialize.lua's: a drop shadow only for a SHADOW style, fainter with an outline.
+    function E:SetFontShadow(font, style, shadow)
+        font:SetShadowColor(0, 0, 0, shadow and (style == "" and 1 or 0.6) or 0)
+        font:SetShadowOffset(shadow and 1 or 0, shadow and -1 or 0)
+    end
 
     local S = { callbacks = {} }
     ---S:AddCallbackForAddon runs the function once ElvUI's skins are up and the addon is loaded.
@@ -292,7 +313,8 @@ function NewClient(opts)
     function E:RegisterModule(moduleName)
         client.registered = moduleName
     end
-    ElvUI = { E, {}, V, P, {} }
+    local G = { general = { fontSlug = true } }
+    ElvUI = { E, {}, V, P, G }
 
     -- ProfessionsForever's global and the skin system of its ThreeLightsLib.
     _G.ProfessionsForever = nil
@@ -408,10 +430,13 @@ function NewClient(opts)
             end
             fs:SetFont(path, UI.Opt("fontSize"), flag or "")
         end
+        ---A font string in the chosen font, with ProfessionsForever's own drop shadow.
         function UI:Text(parent)
             local fs = Frame("FontString", parent)
             texts[#texts + 1] = fs
             SetFont(fs)
+            fs:SetShadowColor(0, 0, 0, 1)
+            fs:SetShadowOffset(1, -1)
             return fs
         end
         function UI:GetAccent()
@@ -447,6 +472,9 @@ function NewClient(opts)
     -- runs the addon callbacks of loaded addons, then the plugins' modules start.
     E.db = copy(P)
     E.private = copy(V)
+    E.global = copy(G)
+    if opts.fontStyle then E.db.general.fontStyle = opts.fontStyle end
+    if opts.fontSlug ~= nil then E.global.general.fontSlug = opts.fontSlug end
     for k, v in pairs(opts.db or {}) do
         E.db[name][k] = v
     end

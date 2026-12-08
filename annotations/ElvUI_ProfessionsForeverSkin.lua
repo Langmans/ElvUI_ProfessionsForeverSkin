@@ -37,6 +37,8 @@ ElvUI = nil
 ---@field RegisterModule fun(self: ElvUIEngine, name: string)
 ---@field GetModule fun(self: ElvUIEngine, name: string): any
 ---@field UpdateMedia fun(self: ElvUIEngine, mediaType: string?)
+---@field CanFlagSlug fun(self: ElvUIEngine, outline: string?): boolean? whether the style may take SLUG (General > Font Slug)
+---@field SetFontShadow fun(self: ElvUIEngine, font: FontString, style: string, shadow: boolean) ElvUI's shadow for a style
 
 ---@class ElvUIPFSkinModule
 ---@field GetName fun(self: ElvUIPFSkinModule): string
@@ -104,6 +106,7 @@ ElvUI = nil
 ---@field Opt fun(key: string): any an appearance option, or its default
 ---@field SetOpt fun(key: string, value: any)
 ---@field TrimIcon fun(texture: Texture)
+---@field Text fun(self: ProfessionsForeverUI, parent: Frame, size: (string|number)?, justify: string?): FontString a text in the chosen font, with a drop shadow
 
 ---ProfessionsForever's global; nil without it.
 ---@class ProfessionsForeverGlobal

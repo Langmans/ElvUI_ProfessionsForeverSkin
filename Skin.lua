@@ -13,7 +13,7 @@ local Skin = {}
 ns.Skin = Skin
 
 -- What of ProfessionsForever's UI the skin uses; without any of it, it stays out.
-Skin.REQUIRED = { "AddPainter", "skins", "skinOrder", "ApplySkin", "Opt", "SetOpt", "TrimIcon" }
+Skin.REQUIRED = { "AddPainter", "skins", "skinOrder", "ApplySkin", "Opt", "SetOpt", "TrimIcon", "Text" }
 
 -- ElvUI's template for each kind of frame: windows and the panels in them on the transparent
 -- backdrop, buttons and text boxes on the default one.
@@ -31,14 +31,32 @@ local hovered = setmetatable({}, { __mode = "k" })
 local handled = setmetatable({}, { __mode = "k" })
 ---@type table<Texture, boolean>
 local icons = setmetatable({}, { __mode = "k" })
+-- The texts made through UI:Text, for their shadow. Weak keys.
+---@type table<FontString, boolean>
+local texts = setmetatable({}, { __mode = "k" })
 
 local UI ---@type ProfessionsForeverUI ProfessionsForever's UI, once the skin is in it
 local ownTrim ---@type fun(texture: Texture) ProfessionsForever's own icon cropping
+-- ProfessionsForever's own UI:Text.
+local ownText ---@type fun(self: ProfessionsForeverUI, parent: Frame, size: (string|number)?, justify: string?): FontString
+
+---ElvUI's General > Font Outline as FontTemplate (Toolkit.lua) turns it into what the game takes:
+---NONE is no flag, SLUG is added where General > Font Slug allows it, and a SHADOW style is a
+---drop shadow rather than a flag.
+---@return string flags
+---@return boolean shadow
+local function fontStyle()
+    local style = E.db.general.fontStyle
+    if style == "NONE" then style = "" end
+    if E:CanFlagSlug(style) then style = style .. "SLUG" end
+    if style:sub(1, 6) == "SHADOW" then return style:sub(7), true end
+    return style, false
+end
 
 ---ElvUI's general font and outline, for every text of ProfessionsForever.
 ---@return string path, string flags
 local function liveFont()
-    return E.Libs.LSM:Fetch("font", E.db.general.font), E.db.general.fontStyle
+    return E.Libs.LSM:Fetch("font", E.db.general.font), (fontStyle())
 end
 
 -- The skin as ProfessionsForever reads one: colours as { r, g, b, a } lists, filled from ElvUI's
@@ -180,9 +198,39 @@ local function trimIcon(texture)
     crop(texture)
 end
 
-local function cropAll()
+---A text's shadow: ElvUI's (none with an outline) while the skin gives the font, else the drop
+---shadow ProfessionsForever's UI:Text gives every text.
+---@param fs FontString
+local function shade(fs)
+    if Skin.InUse() and ns.db().font then
+        local style, shadow = fontStyle()
+        E:SetFontShadow(fs, style, shadow)
+    else
+        fs:SetShadowColor(0, 0, 0, 1)
+        fs:SetShadowOffset(1, -1)
+    end
+end
+
+---ProfessionsForever's UI:Text, now: the text kept to shade again on a skin change.
+---@param self ProfessionsForeverUI
+---@param parent Frame
+---@param size (string|number)?
+---@param justify string?
+---@return FontString
+local function text(self, parent, size, justify)
+    local fs = ownText(self, parent, size, justify)
+    texts[fs] = true
+    shade(fs)
+    return fs
+end
+
+---After every ApplySkin: icons cropped and texts shaded for the skin now in use.
+local function restyle()
     for texture in pairs(icons) do
         crop(texture)
+    end
+    for fs in pairs(texts) do
+        shade(fs)
     end
 end
 
@@ -205,7 +253,8 @@ function Skin.Register()
     UI.skinOrder[#UI.skinOrder + 1] = NAME
     UI.AddPainter(NAME, painter)
     ownTrim, UI.TrimIcon = UI.TrimIcon, trimIcon
-    hooksecurefunc(UI, "ApplySkin", cropAll)
+    ownText, UI.Text = UI.Text, text
+    hooksecurefunc(UI, "ApplySkin", restyle)
     Skin.registered = true
     if Skin.InUse() then UI:ApplySkin() end
 end

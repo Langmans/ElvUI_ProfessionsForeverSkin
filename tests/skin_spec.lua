@@ -35,7 +35,16 @@ describe("registering", function()
     end)
 
     it("reports a skin system it does not know, and leaves it alone", function()
-        for _, missing in ipairs({ "AddPainter", "skins", "skinOrder", "ApplySkin", "Opt", "SetOpt", "TrimIcon" }) do
+        for _, missing in ipairs({
+            "AddPainter",
+            "skins",
+            "skinOrder",
+            "ApplySkin",
+            "Opt",
+            "SetOpt",
+            "TrimIcon",
+            "Text",
+        }) do
             local c = NewClient({ pfMissing = missing })
             assert.are.equal(1, #c.errors, missing)
             assert.matches(missing, c.errors[1])
@@ -215,13 +224,47 @@ describe("boxes, bars, colours and font", function()
         assert.are.same({ back.r, back.g, back.b }, skin.backing)
     end)
 
+    local FONT = "Interface\\SharedMedia\\font\\PT Sans Narrow"
+    local OWN_SHADOW = { color = { 0, 0, 0, 1 }, offset = { 1, -1 } }
+    local NO_SHADOW = { color = { 0, 0, 0, 0 }, offset = { 0, 0 } }
+
     it("takes ElvUI's general font and outline, or leaves the font to ProfessionsForever", function()
         local c = NewClient({ pfSkin = "ElvUI_ProfessionsForeverSkin" })
         local fs = c.pfUI:Text(UIParent)
-        assert.are.same({ "Interface\\SharedMedia\\font\\PT Sans Narrow", 12, "OUTLINE" }, fs.font)
+        assert.are.same({ FONT, 12, "OUTLINESLUG" }, fs.font)
+        assert.are.same(NO_SHADOW, fs.textShadow, "an outline without ProfessionsForever's drop shadow")
         c:Set("font", false)
         assert.are.same({ "Fonts\\FRIZQT__.TTF", 12, "" }, fs.font)
+        assert.are.same(OWN_SHADOW, fs.textShadow)
         assert.is_false(c:Db().font)
+    end)
+
+    it("turns ElvUI's outline setting into font flags and a shadow, as ElvUI does", function()
+        local cases = {
+            { style = "OUTLINE", slug = false, flags = "OUTLINE", shadow = NO_SHADOW },
+            { style = "NONE", flags = "SLUG", shadow = NO_SHADOW },
+            { style = "SHADOW", flags = "", shadow = { color = { 0, 0, 0, 1 }, offset = { 1, -1 } } },
+            { style = "SHADOWOUTLINE", flags = "OUTLINE", shadow = { color = { 0, 0, 0, 0.6 }, offset = { 1, -1 } } },
+            { style = "THICKOUTLINE", flags = "THICKOUTLINE", shadow = NO_SHADOW },
+        }
+        for _, case in ipairs(cases) do
+            local c =
+                NewClient({ pfSkin = "ElvUI_ProfessionsForeverSkin", fontStyle = case.style, fontSlug = case.slug })
+            local fs = c.pfUI:Text(UIParent)
+            assert.are.same({ FONT, 12, case.flags }, fs.font, case.style)
+            assert.are.same(case.shadow, fs.textShadow, case.style)
+        end
+    end)
+
+    it("gives the texts ProfessionsForever's own shadow back under another skin", function()
+        local c = NewClient({ pfSkin = "ElvUI_ProfessionsForeverSkin" })
+        local fs = c.pfUI:Text(UIParent)
+        c.pfUI.SetOpt("skin", "forever")
+        c.pfUI:ApplySkin()
+        assert.are.same(OWN_SHADOW, fs.textShadow)
+        c:Skin()
+        local other = c.pfUI:Text(UIParent)
+        assert.are.same(OWN_SHADOW, other.textShadow, "made while another skin is on")
     end)
 end)
 
