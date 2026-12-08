@@ -44,6 +44,24 @@ function Tests:ElvUIGivesEveryFrameSetTemplateAndCreateShadow()
     IsTrue(isFunction(f.CreateShadow))
 end
 
+function Tests:ElvUIGivesTexturesCreateBackdropAndFramesSetOutside()
+    local f = CreateFrame("Frame", nil, UIParent)
+    f:Hide()
+    IsTrue(isFunction(f:CreateTexture().CreateBackdrop))
+    IsTrue(isFunction(f.SetOutside))
+end
+
+function Tests:ElvUIHasTheFontHelpersUsed()
+    IsTrue(isFunction(E.CanFlagSlug))
+    IsTrue(isFunction(E.SetFontShadow))
+end
+
+function Tests:ElvUIHasTheDataBarColoursUsed()
+    local colors = E.db.databars.colors --[[@as {experience: ElvUIColor, rested: ElvUIColor}]]
+    IsTrue(isColor(colors.experience))
+    IsTrue(isColor(colors.rested))
+end
+
 function Tests:ElvUIHasTheBoxSkinsUsed()
     local S = E:GetModule("Skins") --[[@as ElvUISkins]]
     IsTrue(isFunction(S.HandleEditBox))
@@ -64,6 +82,16 @@ function Tests:ProfessionsForeverHasTheSkinSystemUsed()
     end
     IsTrue(ns.Skin.registered)
     IsTrue(UI.skins[NAME] ~= nil)
+end
+
+function Tests:ProfessionsForeverHasTheSkillBarAndListPartsUsed()
+    local pf = _G.ProfessionsForever
+    if not pf then return end
+    local UI = pf.UI --[[@as ProfessionsForeverUI]]
+    for _, fn in ipairs({ UI.SetArtBar, UI.SetSkillStrip, UI.RefreshHeader, UI.RefreshSkillBars, UI.UpdateList }) do
+        IsTrue(isFunction(fn))
+    end
+    AreEqual("table", type(UI.rows))
 end
 
 function Tests:EltruismPutsItsPatternOnTheSkinsBackdrops()
