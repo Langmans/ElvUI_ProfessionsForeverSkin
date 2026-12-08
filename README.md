@@ -1,5 +1,11 @@
 # ElvUI ProfessionsForever Skin
 
+[![CI](https://github.com/Langmans/ElvUI_ProfessionsForeverSkin/actions/workflows/ci.yml/badge.svg)](https://github.com/Langmans/ElvUI_ProfessionsForeverSkin/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Langmans/ElvUI_ProfessionsForeverSkin?include_prereleases)](https://github.com/Langmans/ElvUI_ProfessionsForeverSkin/releases)
+![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
+![WoW: Forever](https://img.shields.io/badge/WoW-Forever%20%2816001%29-c79c6e)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/ElvUI_ProfessionsForeverSkin/blob/main/LICENSE)
+
 An ElvUI plugin that adds an **ElvUI** skin to **ProfessionsForever**, for WoW: Forever.
 
 - **ProfessionsForever's own Theme list**: the skin shows up next to its own (Modern Dark,
