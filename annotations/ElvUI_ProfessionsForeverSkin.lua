@@ -169,6 +169,7 @@ WindTools = nil
 ---@class ElvUIPFSkinSettings
 ---@field shadow boolean Eltruism's or WindTools' shadow round ProfessionsForever's windows
 ---@field font boolean ElvUI's general font for ProfessionsForever's text
+---@field opaque boolean windows on ElvUI's solid backdrop instead of the transparent one
 ---@field bars string the skill bars' style, one of Bars.styles
 ---@field gain boolean the expected skill-ups on the header's skill bar
 ---@field iconBorders boolean ElvUI's border round the icons

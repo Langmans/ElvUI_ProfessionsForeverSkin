@@ -87,7 +87,11 @@ end
 ---Takes ElvUI's colours and the font switch into the skin.
 local function fill()
     local m = E.media
-    put(skin.window.bg, m.backdropfadecolor, m.backdropfadecolor.a)
+    if ns.db().opaque then
+        put(skin.window.bg, m.backdropcolor, 1)
+    else
+        put(skin.window.bg, m.backdropfadecolor, m.backdropfadecolor.a)
+    end
     put(skin.panel.bg, m.backdropcolor, 1)
     put(skin.button.bg, m.backdropcolor, 1)
     for _, part in ipairs(parts) do
@@ -134,15 +138,18 @@ end
 ---@type ProfessionsForeverPainter
 local painter = {
     ---ProfessionsForever's own backdrop and backing off, ElvUI's template one level under the
-    ---frame; windows at ElvUI's alpha times ProfessionsForever's opacity, with the shadow.
+    ---frame; windows at ElvUI's alpha (solid with the opaque setting) times ProfessionsForever's
+    ---opacity, with the shadow.
     paint = function(f)
         local backdrop = backdropOf(f)
         local window = f.libKind == "window"
+        local opaque = window and ns.db().opaque == true
         f:SetBackdrop(nil)
         if f.libBacking then f.libBacking:Hide() end
         backdrop:SetFrameLevel(math.max(0, f:GetFrameLevel() - 1))
-        backdrop.customBackdropAlpha = window and E.media.backdropfadecolor.a * UI.Opt("opacity") or nil
-        backdrop:SetTemplate(templates[f.libKind] or templates.panel)
+        local alpha = opaque and 1 or E.media.backdropfadecolor.a
+        backdrop.customBackdropAlpha = window and alpha * UI.Opt("opacity") or nil
+        backdrop:SetTemplate(opaque and templates.button or templates[f.libKind] or templates.panel)
         colour(f)
         backdrop:Show()
         if window then

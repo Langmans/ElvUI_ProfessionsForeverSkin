@@ -38,6 +38,7 @@ function ns.InsertOptions()
     page.args.use = ACH:Execute(L.USE, L.USE_DESC, 2, ns.Skin.Use, nil, nil, nil, nil, nil, inUse)
     page.args.font = ACH:Toggle(L.font_TITLE, L.font_DESC, 3, nil, nil, "full")
     page.args.shadow = ACH:Toggle(L.shadow_TITLE, L.shadow_DESC, 4, nil, nil, "full", nil, nil, noShadow)
+    page.args.opaque = ACH:Toggle(L.opaque_TITLE, L.opaque_DESC, 4.5, nil, nil, "full")
     local styles = ns.Bars.styles
     local barStyles = { [styles.xp] = L.bars_XP, [styles.value] = L.bars_VALUE, [styles.art] = L.bars_ART }
     page.args.bars = ACH:Select(L.bars_TITLE, L.bars_DESC, 5, barStyles)

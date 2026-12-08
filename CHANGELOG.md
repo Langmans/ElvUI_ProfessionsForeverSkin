@@ -10,6 +10,7 @@
   ElvUI's font, the shadows.
 - Text as crisp as ElvUI's own: ElvUI's font outline turned into flags as ElvUI does (Font Slug,
   SHADOW and NONE styles), without ProfessionsForever's drop shadow under the outline.
+- Opaque windows, as a setting: ElvUI's solid backdrop for the windows and side panels.
 - Skill bars like ElvUI's data bars: flat in the experience or value colour on ElvUI's backdrop,
   or ProfessionsForever's animated art, as a setting.
 - The selected recipe's expected skill-ups on the skill bar, in ElvUI's rested colour.

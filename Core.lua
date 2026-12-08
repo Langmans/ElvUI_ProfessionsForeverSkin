@@ -10,6 +10,7 @@ ns.NAME = NAME
 P[NAME] = {
     shadow = true,
     font = true,
+    opaque = false,
     bars = "xp", -- Bars.styles
     gain = true,
     iconBorders = true,

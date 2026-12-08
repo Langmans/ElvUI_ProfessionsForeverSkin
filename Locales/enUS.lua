@@ -15,6 +15,8 @@ L.shadow_DESC = "Eltruism's or WindTools' shadow round ProfessionsForever's wind
 L.font_TITLE = "ElvUI's font"
 L.font_DESC = "ProfessionsForever's text in ElvUI's general font and font outline. Off: the font picked in ProfessionsForever's own settings."
 
+L.opaque_TITLE = "Opaque windows"
+L.opaque_DESC = "ProfessionsForever's windows and side panels on ElvUI's solid backdrop instead of its transparent one, so a panel over the main window does not show the text under it. ProfessionsForever's background opacity still applies."
 L.bars_TITLE = "Skill bars"
 L.bars_DESC = "How ProfessionsForever's skill bars look in the skin: flat like ElvUI's data bars, in the experience colour (General > DataBars > Colors) or the value colour, or with ProfessionsForever's animated art."
 L.bars_XP = "ElvUI experience colour"
