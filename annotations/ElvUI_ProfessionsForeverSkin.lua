@@ -211,6 +211,13 @@ WindTools = nil
 ---@field Refresh fun()
 ---@field BackdropOf fun(f: table): Frame?
 
+---_DebugLog's global (a window of log tabs); nil when it is not loaded.
+---@class DebugLogApi
+---@field DebugLog fun(tab: string, format: string, ...: string) adds a line to the tab, made on first use
+
+---@type DebugLogApi?
+DLAPI = nil
+
 ---The addon's private namespace, shared by its files.
 ---@class ElvUIPFSkinNamespace
 ---@field NAME string
@@ -221,3 +228,4 @@ WindTools = nil
 ---@field Icons ElvUIPFSkinIcons
 ---@field Bars ElvUIPFSkinBars
 ---@field Skin ElvUIPFSkinSkin
+---@field Log fun(category: string, text: string, problem: string?)

@@ -56,6 +56,9 @@ an update of ProfessionsForever changes that, the skin stays out and says what i
 error frame or BugSack. After ElvUI reads its media again (`E:UpdateMedia`) and after a setting
 changes, the plugin takes the new colours and repaints while it is the skin.
 
+With _DebugLog installed, `Debug.lua` logs whether the skin could register in a tab of its own under
+`/dl`.
+
 ## Development
 
 `lua tests/check.lua` runs StyLua, WoW Lua LS, the busted specs and the coverage check (100%).

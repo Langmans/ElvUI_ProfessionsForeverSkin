@@ -233,7 +233,9 @@ function Skin.Register()
         if not (pfUI and pfUI[key]) then missing[#missing + 1] = key end
     end
     if #missing > 0 then
-        geterrorhandler()(NAME .. ": " .. L.REFUSED:format(table.concat(missing, ", ")))
+        local names = table.concat(missing, ", ")
+        ns.Log("skin", names, "ProfessionsForever lacks")
+        geterrorhandler()(NAME .. ": " .. L.REFUSED:format(names))
         return
     end
     UI = pfUI --[[@as ProfessionsForeverUI]]
@@ -246,7 +248,9 @@ function Skin.Register()
     ownText, UI.Text = UI.Text, text
     hooksecurefunc(UI, "ApplySkin", restyle)
     Skin.registered = true
-    if Skin.InUse() then UI:ApplySkin() end
+    local picked = Skin.InUse()
+    ns.Log("skin", "registered with ProfessionsForever, " .. (picked and "picked" or "not picked"))
+    if picked then UI:ApplySkin() end
 end
 
 ---Whether the skin is the one picked in ProfessionsForever's settings.

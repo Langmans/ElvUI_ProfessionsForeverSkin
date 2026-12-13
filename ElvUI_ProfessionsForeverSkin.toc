@@ -4,12 +4,13 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## RequiredDeps: ElvUI
-## OptionalDeps: ProfessionsForever, ElvUI_EltreumUI, ElvUI_WindTools, WoWUnit
+## OptionalDeps: ProfessionsForever, ElvUI_EltreumUI, ElvUI_WindTools, WoWUnit, _DebugLog
 ## X-License: MIT
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 
 Locales\enUS.lua
 Core.lua
+Debug.lua
 Shadow.lua
 Icons.lua
 Bars.lua
