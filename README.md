@@ -8,6 +8,10 @@
 
 An ElvUI plugin that adds an **ElvUI** skin to **ProfessionsForever**, for WoW: Forever.
 
+> [!NOTE]
+> **Inspiration:** I use ProfessionsForever in an ElvUI interface and wanted it to look like the
+> rest of it.
+
 - **ProfessionsForever's own Theme list**: the skin shows up next to its own (Modern Dark,
   Blackout, Forever, ...). Pick "ElvUI" there; picking another skin takes it off again (the text and
   check boxes keep ElvUI's look until a reload, which ProfessionsForever offers).
