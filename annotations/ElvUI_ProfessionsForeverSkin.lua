@@ -143,29 +143,9 @@ ElvUI = nil
 ---@type ProfessionsForeverGlobal?
 ProfessionsForever = nil
 
----Eltruism's addon object: ShadowColor colours a shadow CreateShadow made.
----@class EltruismAddon
----@field ShadowColor fun(self: EltruismAddon, shadow: Frame?)
-
----@type EltruismAddon?
+---Eltruism's addon object; the in-game tests only ask whether it is loaded.
+---@type table?
 ElvUI_EltreumUI = nil
-
----Eltruism's shadow settings in ElvUI's profile (E.db.ElvUI_EltreumUI.skins.shadow).
----@class EltruismShadowSettings
----@field enable boolean
----@field length number
-
----WindTools' skin settings in ElvUI's private settings (E.private.WT.skins).
----@class WindToolsSkinSettings
----@field enable boolean
----@field shadow boolean
-
----WindTools' global: its namespace, [1] the addon with its modules.
----@class WindToolsGlobal
----@field [1] {Modules: {Skins: {CreateShadow: fun(self: table, frame: table)}}}
-
----@type WindToolsGlobal?
-WindTools = nil
 
 ---The plugin's settings in ElvUI's profile (E.db[NAME]).
 ---@class ElvUIPFSkinSettings
@@ -194,12 +174,11 @@ WindTools = nil
 ---@field Gain fun(): Texture?
 ---@field Hook fun(pfUI: ProfessionsForeverUI)
 
----Shadow.lua.
----@class ElvUIPFSkinShadow
----@field variants {eltruism: string, windtools: string}
----@field AddonLoaded fun(): boolean
----@field Variant fun(): string?
----@field Update fun(frame: table)
+---LibElvLook-1.0, as far as the skin uses it: the shadows. The whole is in its annotations/.
+---@class LibElvLook
+---@field HasShadowAddon fun(self: LibElvLook): boolean whether Eltruism or WindTools is loaded
+---@field GetShadowSource fun(self: LibElvLook): string? "eltruism", "windtools", or nil while neither has shadows on
+---@field SetShadow fun(self: LibElvLook, frame: Frame, wanted: boolean?): boolean shows or hides the frame's shadow
 
 ---Skin.lua.
 ---@class ElvUIPFSkinSkin
@@ -224,7 +203,7 @@ DLAPI = nil
 ---@field db fun(): ElvUIPFSkinSettings
 ---@field Update fun()
 ---@field InsertOptions fun()
----@field Shadow ElvUIPFSkinShadow
+---@field look LibElvLook
 ---@field Icons ElvUIPFSkinIcons
 ---@field Bars ElvUIPFSkinBars
 ---@field Skin ElvUIPFSkinSkin

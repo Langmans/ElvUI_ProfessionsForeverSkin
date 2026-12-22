@@ -325,9 +325,17 @@ function NewClient(opts)
             end,
         },
     }
-    function LibStub(libName)
-        return assert(libs[libName], "no library " .. libName)
-    end
+    -- ElvUI's LibStub: the ones above, and those the addon embeds, which register themselves.
+    LibStub = setmetatable({
+        NewLibrary = function(_, libName)
+            libs[libName] = {}
+            return libs[libName]
+        end,
+    }, {
+        __call = function(_, libName)
+            return assert(libs[libName], "no library " .. libName)
+        end,
+    })
 
     -- ElvUI: the engine, its profile defaults (P), private defaults (V) and media.
     local E = { frames = {}, Libs = { ACH = ACH, LSM = LSM } }

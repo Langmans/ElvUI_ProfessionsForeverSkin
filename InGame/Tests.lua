@@ -1,9 +1,9 @@
 --@debug@
 -- Tests that run in the game, through WoWUnit (an addon of its own: install it to run them). They
 -- check what the busted specs' test client only assumes: ElvUI's media, toolkit and skins,
--- ProfessionsForever's skin system, Eltruism's background pattern and the shadow makers of
--- Eltruism and WindTools where they are loaded. The packager drops what is between the debug
--- markers. tests/ingame_spec.lua runs the same tests on the test client.
+-- ProfessionsForever's skin system, Eltruism's background pattern where it is loaded, and the
+-- embedded LibElvLook-1.0 (which reads the shadow settings itself). The packager drops what is
+-- between the debug markers. tests/ingame_spec.lua runs the same tests on the test client.
 
 local NAME, ns = ... ---@type string, ElvUIPFSkinNamespace
 local Unit = WoWUnit
@@ -112,23 +112,9 @@ function Tests:EltruismPutsItsPatternOnTheSkinsBackdrops()
     IsTrue(f.eltruismbgtexture ~= nil)
 end
 
-function Tests:EltruismHasTheShadowSettingsUsed()
-    local eltruism = _G.ElvUI_EltreumUI
-    if not eltruism then return end
-    ---@type EltruismShadowSettings
-    local shadow = E.db.ElvUI_EltreumUI.skins.shadow
-    AreEqual("boolean", type(shadow.enable))
-    AreEqual("number", type(shadow.length))
-    IsTrue(isFunction(eltruism.ShadowColor))
-end
-
-function Tests:WindToolsHasTheShadowSettingsUsed()
-    local windTools = _G.WindTools
-    if not windTools then return end
-    ---@type WindToolsSkinSettings
-    local skins = E.private.WT.skins
-    AreEqual("boolean", type(skins.enable))
-    AreEqual("boolean", type(skins.shadow))
-    IsTrue(isFunction(windTools[1].Modules.Skins.CreateShadow))
+function Tests:LibElvLookIsLoadedWithTheShadowCallsUsed()
+    IsTrue(LibStub("LibElvLook-1.0") == ns.look)
+    IsTrue(isFunction(ns.look.SetShadow))
+    IsTrue(isFunction(ns.look.HasShadowAddon))
 end
 --@end-debug@

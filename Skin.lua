@@ -153,7 +153,7 @@ local painter = {
         colour(f)
         backdrop:Show()
         if window then
-            ns.Shadow.Update(backdrop)
+            ns.look:SetShadow(backdrop, ns.db().shadow)
             ns.Icons.Watch(f)
         end
         return true

@@ -60,13 +60,17 @@ an update of ProfessionsForever changes that, the skin stays out and says what i
 error frame or BugSack. After ElvUI reads its media again (`E:UpdateMedia`) and after a setting
 changes, the plugin takes the new colours and repaints while it is the skin.
 
+The shadows come from [LibElvLook-1.0](https://github.com/Langmans/LibElvLook-1.0), embedded in
+`Libs\`: it reads Eltruism's and WindTools' own shadow options and makes the shadow their way.
+
 With _DebugLog installed, `Debug.lua` logs whether the skin could register in a tab of its own under
 `/dl`.
 
 ## Development
 
 `lua tests/check.lua` runs StyLua, WoW Lua LS, the busted specs and the coverage check (100%).
-`tests/setup-lua.ps1` sets up Lua 5.1 and the test rocks in `.lua\`. `InGame/Tests.lua` holds
+It first fetches the `.pkgmeta` externals into `Libs\` (`lua tests/check.lua libs` does only that);
+the game folder needs that `Libs\` copied in. `tests/setup-lua.ps1` sets up Lua 5.1 and the test rocks in `.lua\`. `InGame/Tests.lua` holds
 WoWUnit tests that check, in the game, what the specs' test client assumes about ElvUI,
 ProfessionsForever, Eltruism and WindTools; it is only in development builds.
 

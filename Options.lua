@@ -21,7 +21,7 @@ end
 ---The shadow switch does something only with Eltruism or WindTools loaded.
 ---@return boolean
 local function noShadow()
-    return not ns.Shadow.AddonLoaded()
+    return not ns.look:HasShadowAddon()
 end
 
 ---The use button is greyed out without the skin in ProfessionsForever, or once it is the skin.

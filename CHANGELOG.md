@@ -16,4 +16,5 @@
 - The selected recipe's expected skill-ups on the skill bar, in ElvUI's rested colour.
 - ElvUI's border round icons, and the icons ProfessionsForever leaves uncropped cropped too, each
   as a setting.
+- The shadows through LibElvLook-1.0, shared with the other ElvUI skins; they look the same.
 - With _DebugLog installed, a tab under `/dl` with whether the skin could register.

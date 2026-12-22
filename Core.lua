@@ -6,6 +6,8 @@ local NAME, ns = ... ---@type string, ElvUIPFSkinNamespace
 local E, P = ElvUI[1], ElvUI[4]
 
 ns.NAME = NAME
+-- Eltruism's or WindTools' shadows, as the player has them on.
+ns.look = LibStub("LibElvLook-1.0") --[[@as LibElvLook]]
 
 P[NAME] = {
     shadow = true,

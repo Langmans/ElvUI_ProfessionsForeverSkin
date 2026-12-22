@@ -19,10 +19,11 @@
 ## X-License: MIT
 ## IconTexture: Interface\Icons\Trade_BlackSmithing
 
+Libs\LibElvLook-1.0\lib.xml
+
 Locales\enUS.lua
 Core.lua
 Debug.lua
-Shadow.lua
 Icons.lua
 Bars.lua
 Skin.lua
